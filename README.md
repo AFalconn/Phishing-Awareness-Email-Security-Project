@@ -17,15 +17,15 @@ This repository is structured around the supplied capstone brief. It documents a
 | Research common phishing techniques | `docs/phishing-techniques-and-indicators.md` |
 | Identify common indicators | `docs/phishing-techniques-and-indicators.md`, `guides/phishing-detection-awareness-guide.md` |
 | Set up controlled environment | `docs/architecture-and-workflow.md`, `docs/dashboard-configuration.md` |
-| Develop sample awareness scenarios | `scenarios/README.md`, `scenarios/scenario-matrix.csv` |
-| Conduct authorised simulation | `docs/testing-and-results.md`, `evidence/` |
-| Analyse responses and awareness | `docs/response-analysis.md`, `results/` |
+| Develop sample awareness scenarios | `scenarios/Security-Review.md`|
+| Conduct authorised simulation | `docs/refrences.md`, `evidence/` |
+| Analyse responses and awareness | `docs/Final-Assessment-Report.md`, `results/` |
 | Develop educational detection guide | `guides/phishing-detection-awareness-guide.md` |
 | Recommend email security controls | `docs/email-security-recommendations.md` |
 | Simulation architecture | `docs/architecture-and-workflow.md` |
 | Sample scenarios | `scenarios/` |
-| Results and analysis | `results/`, `docs/response-analysis.md` |
-| Final assessment report | `docs/final-report-template.md` |
+| Results and analysis | `results/Events.csv` |
+| Final assessment report | `results/Results.csv` |
 
 ## Actual technical environment
 
@@ -41,7 +41,7 @@ This repository is structured around the supplied capstone brief. It documents a
 | Previous Kali Host-Only IP | `192.168.56.104` — verify before use |
 | Previous planned landing-page port | `8080` |
 | GoPhish admin dashboard | `https://127.0.0.1:3333` |
-| Mailpit | Not used in the completed Gmail-based test |
+| Gophish pishing server| http://192.168.56.104:8080
 
 The real email addresses and App Password are deliberately excluded from this public repository. Enter them locally in GoPhish only. Never commit an App Password, GoPhish database, live `config.json`, raw mailbox export or unredacted email headers.
 
@@ -63,8 +63,8 @@ Phishing-Awareness-Email-Security-Project/
 ├── guides/
 │   └── phishing-detection-awareness-guide.md
 ├── scenarios/
-│   ├── README.md
-│   └── scenario-matrix.csv
+│   ├── Security-Review
+│  
 ├── email-templates/
 │   └── awareness-test-email.md
 ├── landing-pages/
@@ -73,8 +73,8 @@ Phishing-Awareness-Email-Security-Project/
 │   ├── README.md
 │   └── screenshots/.gitkeep
 └── results/
-    ├── README.md
-    ├── results-log.csv
+    ├── Events.csv
+    ├── Results.csv
     └── participant-response-template.csv
 ```
 
@@ -97,16 +97,3 @@ Detailed instructions are in `docs/`.
 ## GitHub Actions
 
 The workflow validates repository structure, parses the HTML landing page and checks tracked text files for some obvious hard-coded secret patterns. It does not launch GoPhish, send email, access Gmail or conduct a campaign.
-
-## Mailpit status
-
-Mailpit was part of earlier planning but was not used for the Gmail-based exercise described here. It is documented as **not used in the completed test**, not as a completed activity or result.
-
-## Academic integrity
-
-Use the report template to distinguish:
-- **Completed:** supported by your own screenshots, logs or observations.
-- **Planned / optional:** not yet performed.
-- **Not applicable:** outside the actual scope.
-
-Do not invent participant numbers, click rates or delivery results. A self-test with one recipient demonstrates technical operation only; it does not establish the awareness level of a wider population.
