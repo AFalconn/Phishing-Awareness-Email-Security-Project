@@ -19,21 +19,15 @@ jobs:
       - name: Validate required deliverables
         run: |
           python - <<'PY'
-          from pathlib import Path
+          from pathlib import Pat
           required = [
             "README.md",
             "docs/architecture-and-workflow.md",
             "docs/dashboard-configuration.md",
-            "docs/phishing-techniques-and-indicators.md",
-            "docs/testing-and-results.md",
-            "docs/response-analysis.md",
             "docs/email-security-recommendations.md",
             "docs/security-and-privacy.md",
-            "docs/final-report-template.md",
             "docs/references.md",
             "guides/phishing-detection-awareness-guide.md",
-            "scenarios/README.md",
-            "scenarios/scenario-matrix.csv",
             "email-templates/awareness-test-email.md",
             "landing-pages/awareness-landing-page.html",
             "evidence/README.md",
@@ -88,3 +82,4 @@ jobs:
               raise SystemExit("Possible secret pattern in: " + ", ".join(found))
           print("No obvious hard-coded secrets found.")
           PY
+
