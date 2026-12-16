@@ -41,7 +41,7 @@ This repository is structured around the supplied capstone brief. It documents a
 | Previous Kali Host-Only IP | `192.168.56.104` — verify before use |
 | Previous planned landing-page port | `8080` |
 | GoPhish admin dashboard | `https://127.0.0.1:3333` |
-| Mailpit | Not used in the completed Gmail-based test |
+| Gophish pishing server| http://192.168.56.104:8080
 
 The real email addresses and App Password are deliberately excluded from this public repository. Enter them locally in GoPhish only. Never commit an App Password, GoPhish database, live `config.json`, raw mailbox export or unredacted email headers.
 
@@ -97,16 +97,3 @@ Detailed instructions are in `docs/`.
 ## GitHub Actions
 
 The workflow validates repository structure, parses the HTML landing page and checks tracked text files for some obvious hard-coded secret patterns. It does not launch GoPhish, send email, access Gmail or conduct a campaign.
-
-## Mailpit status
-
-Mailpit was part of earlier planning but was not used for the Gmail-based exercise described here. It is documented as **not used in the completed test**, not as a completed activity or result.
-
-## Academic integrity
-
-Use the report template to distinguish:
-- **Completed:** supported by your own screenshots, logs or observations.
-- **Planned / optional:** not yet performed.
-- **Not applicable:** outside the actual scope.
-
-Do not invent participant numbers, click rates or delivery results. A self-test with one recipient demonstrates technical operation only; it does not establish the awareness level of a wider population.
