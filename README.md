@@ -17,15 +17,15 @@ This repository is structured around the supplied capstone brief. It documents a
 | Research common phishing techniques | `docs/phishing-techniques-and-indicators.md` |
 | Identify common indicators | `docs/phishing-techniques-and-indicators.md`, `guides/phishing-detection-awareness-guide.md` |
 | Set up controlled environment | `docs/architecture-and-workflow.md`, `docs/dashboard-configuration.md` |
-| Develop sample awareness scenarios | `scenarios/README.md`, `scenarios/scenario-matrix.csv` |
-| Conduct authorised simulation | `docs/testing-and-results.md`, `evidence/` |
-| Analyse responses and awareness | `docs/response-analysis.md`, `results/` |
+| Develop sample awareness scenarios | `scenarios/Security-Review.md`|
+| Conduct authorised simulation | `docs/refrences.md`, `evidence/` |
+| Analyse responses and awareness | `docs/Final-Assessment-Report.md`, `results/` |
 | Develop educational detection guide | `guides/phishing-detection-awareness-guide.md` |
 | Recommend email security controls | `docs/email-security-recommendations.md` |
 | Simulation architecture | `docs/architecture-and-workflow.md` |
 | Sample scenarios | `scenarios/` |
-| Results and analysis | `results/`, `docs/response-analysis.md` |
-| Final assessment report | `docs/final-report-template.md` |
+| Results and analysis | `results/Events.csv` |
+| Final assessment report | `results/Results.csv` |
 
 ## Actual technical environment
 
@@ -63,8 +63,8 @@ Phishing-Awareness-Email-Security-Project/
 ├── guides/
 │   └── phishing-detection-awareness-guide.md
 ├── scenarios/
-│   ├── README.md
-│   └── scenario-matrix.csv
+│   ├── Security-Review
+│  
 ├── email-templates/
 │   └── awareness-test-email.md
 ├── landing-pages/
@@ -73,8 +73,8 @@ Phishing-Awareness-Email-Security-Project/
 │   ├── README.md
 │   └── screenshots/.gitkeep
 └── results/
-    ├── README.md
-    ├── results-log.csv
+    ├── Events.csv
+    ├── Results.csv
     └── participant-response-template.csv
 ```
 
