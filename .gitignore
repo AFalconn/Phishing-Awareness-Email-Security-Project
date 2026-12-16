@@ -1,0 +1,17 @@
+.env
+.env.*
+*.pem
+*.key
+config.json
+gophish.db
+*.sqlite
+*.sqlite3
+*.eml
+*.mbox
+*.har
+private/
+raw-exports/
+.DS_Store
+Thumbs.db
+.vscode/
+.idea/

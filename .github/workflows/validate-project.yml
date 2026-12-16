@@ -1,0 +1,90 @@
+name: Validate project documentation
+
+on:
+  push:
+    branches: ["main", "master"]
+  pull_request:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  validate:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Check out repository
+        uses: actions/checkout@v4
+
+      - name: Validate required deliverables
+        run: |
+          python - <<'PY'
+          from pathlib import Path
+          required = [
+            "README.md",
+            "docs/architecture-and-workflow.md",
+            "docs/dashboard-configuration.md",
+            "docs/phishing-techniques-and-indicators.md",
+            "docs/testing-and-results.md",
+            "docs/response-analysis.md",
+            "docs/email-security-recommendations.md",
+            "docs/security-and-privacy.md",
+            "docs/final-report-template.md",
+            "docs/references.md",
+            "guides/phishing-detection-awareness-guide.md",
+            "scenarios/README.md",
+            "scenarios/scenario-matrix.csv",
+            "email-templates/awareness-test-email.md",
+            "landing-pages/awareness-landing-page.html",
+            "evidence/README.md",
+            "evidence/screenshots/.gitkeep",
+            "results/README.md",
+            "results/results-log.csv",
+            "results/participant-response-template.csv",
+          ]
+          missing = [f for f in required if not Path(f).is_file()]
+          if missing:
+              raise SystemExit("Missing required files: " + ", ".join(missing))
+          print("All required project deliverables are present.")
+          PY
+
+      - name: Parse landing-page HTML
+        run: |
+          python - <<'PY'
+          from html.parser import HTMLParser
+          from pathlib import Path
+          class Validator(HTMLParser):
+              pass
+          html = Path("landing-pages/awareness-landing-page.html").read_text(encoding="utf-8")
+          Validator().feed(html)
+          if "<title>" not in html.lower():
+              raise SystemExit("Missing HTML title.")
+          print("Landing-page HTML parsed.")
+          PY
+
+      - name: Check for obvious hard-coded secrets
+        run: |
+          python - <<'PY'
+          from pathlib import Path
+          import re
+          patterns = [
+            re.compile(r"(?i)app[_ -]?password\s*[:=]\s*['\"]?[A-Za-z0-9 -]{12,}"),
+            re.compile(r"(?i)api[_ -]?key\s*[:=]\s*['\"]?[A-Za-z0-9_\-]{16,}"),
+            re.compile(r"(?i)password\s*[:=]\s*['\"][^'\"]{8,}['\"]"),
+          ]
+          found = []
+          for p in Path(".").rglob("*"):
+              if not p.is_file() or ".git" in p.parts:
+                  continue
+              if p.suffix.lower() not in {".md", ".html", ".yml", ".yaml", ".csv", ".txt"}:
+                  continue
+              try:
+                  content = p.read_text(encoding="utf-8")
+              except UnicodeDecodeError:
+                  continue
+              if any(rx.search(content) for rx in patterns):
+                  found.append(str(p))
+          if found:
+              raise SystemExit("Possible secret pattern in: " + ", ".join(found))
+          print("No obvious hard-coded secrets found.")
+          PY
